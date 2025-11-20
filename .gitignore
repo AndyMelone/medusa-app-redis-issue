@@ -1,0 +1,37 @@
+# Fichiers et dossiers générés
+/node_modules
+/dist
+/build
+.medusa
+*.log
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+/.vscode
+# Fichiers de configuration locaux
+.env
+.env.*
+!.env.example
+
+# Configurations spécifiques aux stores
+/stores-configuration/*
+!/stores-configuration/template.json
+
+# Fichiers IDE, système et temporaires
+.vscode
+.DS_Store
+/uploads
+.idea
+coverage
+./tsconfig.tsbuildinfo
+.cache
+
+# Fichiers et dossiers Yarn
+.yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

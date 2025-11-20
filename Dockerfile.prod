@@ -1,0 +1,22 @@
+# Base stage
+FROM node:20.12.1-alpine3.18 AS base
+WORKDIR /app
+ENV NODE_ENV=development
+# Dependencies stage
+FROM base AS deps
+RUN apk add --no-cache libc6-compat
+COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* .npmrc* ./
+RUN yarn install
+RUN yarn remove medusa-plugin-file-cloud-storage
+COPY . .
+RUN chmod +x ./src/scripts/setup.sh
+RUN ./src/scripts/setup.sh
+RUN npx medusa build
+WORKDIR /app/.medusa/server
+COPY ../../.env .env
+RUN yarn install
+RUN yarn remove medusa-plugin-file-cloud-storage
+CMD ["yarn", "run", "start", "--host", "0.0.0.0"]
+
+
+

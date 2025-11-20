@@ -1,0 +1,32 @@
+# Fichiers et dossiers générés
+/node_modules
+/dist
+/build
+.medusa
+*.log
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# Fichiers de configuration locaux
+.env.*
+
+# Fichiers de documentation et tests (optionnel, ajuste selon tes besoins)
+docs
+test
+tests
+
+# Fichiers ignorés par Git
+.git
+.gitignore
+
+# Fichiers IDE et éditeurs
+.idea
+.vscode
+*.swp
+*.swo
+
+# Autres fichiers temporaires
+*.tmp
+*.bak
